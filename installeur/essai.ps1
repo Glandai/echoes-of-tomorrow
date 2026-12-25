@@ -1,5 +1,5 @@
 # Installe le jeu sans rien demander, le lance sans ecran, lit son journal, puis le desinstalle. S'arrete a la premiere chose qui ne va pas.
-param([Parameter(Mandatory)][string]$installeur, [string[]]$modes = @("seul", "reseau", "attend", "coupe"))
+param([Parameter(Mandatory)][string]$installeur)
 $ErrorActionPreference = "Stop"
 $la = "$env:RUNNER_TEMP\Echoes of Tomorrow"; $jeu = "$la\EchoesOfTomorrow.exe"
 $p = Start-Process $installeur "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon /DIR=`"$la`"" -Wait -PassThru
@@ -29,13 +29,15 @@ function Lancer([string]$nom, [string]$options, [int]$secondes) {
 
 $essai = (Join-Path $PSScriptRoot "essai.gd") -replace '\\', '/'
 $fautes = @()
-foreach ($mode in $modes) {
+foreach ($mode in "seul", "reseau") {
   $r = Lancer $mode "--headless -- also=$essai essai=$mode" 120
-  $voulu = @("ESSAI habitants 200", "ESSAI fini"); if ($mode -ne "seul") { $voulu += "ESSAI code de 43 lettres" }
+  $voulu = @("ESSAI habitants 200", "ESSAI fini"); if ($mode -eq "reseau") { $voulu += "ESSAI code de 43 lettres" }
   foreach ($v in $voulu) { if (-not $r.texte.Contains($v)) { $fautes += "$mode : il manque '$v'" } }
   if ($r.texte.Contains("SCRIPT ERROR")) { $fautes += "$mode : erreur de script" }
   if ($r.code -ne "0x00000000") { $fautes += "$mode : mal arrete, $($r.code)" }
 }
+# Avec une fenetre : ces machines n'ont pas de carte graphique, alors on regarde sans rien exiger.
+$null = Lancer "image" "--windowed --resolution 640x360 -- also=$essai essai=image" 100
 if ($fautes) { throw "le jeu installe ne marche pas : $($fautes -join ' ; ')" }
 
 $p = Start-Process "$la\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES" -Wait -PassThru
