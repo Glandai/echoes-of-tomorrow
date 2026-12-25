@@ -1,5 +1,5 @@
 # Installe le jeu sans rien demander, le lance sans ecran, lit son journal, puis le desinstalle. S'arrete a la premiere chose qui ne va pas.
-param([Parameter(Mandatory)][string]$installeur)
+param([Parameter(Mandatory)][string]$installeur, [string[]]$modes = @("seul", "reseau", "attend", "coupe"))
 $ErrorActionPreference = "Stop"
 $la = "$env:RUNNER_TEMP\Echoes of Tomorrow"; $jeu = "$la\EchoesOfTomorrow.exe"
 $p = Start-Process $installeur "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon /DIR=`"$la`"" -Wait -PassThru
@@ -28,11 +28,15 @@ function Lancer([string]$nom, [string]$options, [int]$secondes) {
 }
 
 $essai = (Join-Path $PSScriptRoot "essai.gd") -replace '\\', '/'
-$r = Lancer "journal" "--headless -- also=$essai" 240
-$manque = @("ESSAI habitants 200", "ESSAI code de 43 lettres", "ESSAI fini") | Where-Object { -not $r.texte.Contains($_) }
-if ($manque) { throw "le jeu installe ne marche pas, il manque : $($manque -join ', ')" }
-if ($r.texte.Contains("SCRIPT ERROR")) { throw "erreur de script" }
-if ($r.code -ne "0x00000000") { throw "le jeu s'est mal arrete : $($r.code)" }
+$fautes = @()
+foreach ($mode in $modes) {
+  $r = Lancer $mode "--headless -- also=$essai essai=$mode" 120
+  $voulu = @("ESSAI habitants 200", "ESSAI fini"); if ($mode -ne "seul") { $voulu += "ESSAI code de 43 lettres" }
+  foreach ($v in $voulu) { if (-not $r.texte.Contains($v)) { $fautes += "$mode : il manque '$v'" } }
+  if ($r.texte.Contains("SCRIPT ERROR")) { $fautes += "$mode : erreur de script" }
+  if ($r.code -ne "0x00000000") { $fautes += "$mode : mal arrete, $($r.code)" }
+}
+if ($fautes) { throw "le jeu installe ne marche pas : $($fautes -join ' ; ')" }
 
 $p = Start-Process "$la\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES" -Wait -PassThru
 Start-Sleep 5
