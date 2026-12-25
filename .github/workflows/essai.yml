@@ -1,0 +1,30 @@
+# Essaie sur un vrai Windows l'installeur d'une version déjà en ligne.
+name: Essai Windows
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version
+        default: v0.1.0
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prendre l'installeur
+        run: |
+          gh release download $env:VERSION -p "*-windows.exe" -D sortie
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Installer, lancer, désinstaller
+        run: installeur\essai.ps1 (Get-ChildItem sortie\*.exe).FullName

@@ -37,21 +37,7 @@ jobs:
           Get-ChildItem sortie
 
       - name: Installer, lancer, désinstaller
-        run: |
-          $exe = (Get-ChildItem sortie\*.exe).FullName
-          $la = "$env:RUNNER_TEMP\Echoes of Tomorrow"
-          $p = Start-Process $exe "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon /DIR=`"$la`"" -Wait -PassThru
-          if ($p.ExitCode) { throw "installation : $($p.ExitCode)" }
-          Get-ChildItem $la
-          $journal = "$env:RUNNER_TEMP\journal.txt"; $essai = "$pwd\installeur\essai.gd" -replace '\\', '/'
-          $p = Start-Process "$la\EchoesOfTomorrow.exe" "--headless --log-file `"$journal`" -- also=$essai" -PassThru
-          if (-not $p.WaitForExit(300000)) { $p.Kill(); Get-Content $journal; throw "le jeu ne s'est pas arrete" }
-          Get-Content $journal
-          $t = Get-Content $journal -Raw
-          if ($t -notmatch "ESSAI fini" -or $t -notmatch "code de 43 lettres" -or $t -match "SCRIPT ERROR") { throw "le jeu installe ne marche pas" }
-          $p = Start-Process "$la\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES" -Wait -PassThru
-          Start-Sleep 5
-          if (Test-Path "$la\EchoesOfTomorrow.exe") { throw "la desinstallation laisse le jeu" }
+        run: installeur\essai.ps1 (Get-ChildItem sortie\*.exe).FullName
 
       - name: Publier
         run: |
