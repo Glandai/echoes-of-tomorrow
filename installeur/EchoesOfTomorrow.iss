@@ -1,6 +1,6 @@
 ﻿; L'installeur Windows du jeu, fabriqué par Inno Setup (https://jrsoftware.org) dans .github/workflows/installeur.yml.
 ; Il attend le jeu dans le dossier "jeu", à la racine.
-#define Version "0.1.0"
+#define Version "0.1.1"
 
 [Setup]
 AppId={{34DFB757-728F-4C7C-A87D-1B4E00427C75}
