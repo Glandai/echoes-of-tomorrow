@@ -5,7 +5,7 @@ on:
     inputs:
       version:
         description: Version
-        default: v0.1.0
+        default: v0.1.1
 
 permissions:
   contents: read

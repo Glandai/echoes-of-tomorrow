@@ -5,7 +5,7 @@ on:
     inputs:
       version:
         description: Version (celle du brouillon)
-        default: v0.1.0
+        default: v0.1.1
 
 permissions:
   contents: write
