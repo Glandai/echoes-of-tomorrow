@@ -16,8 +16,8 @@ Les fichiers sont sur la page [Releases](../../releases/latest).
 
 | Ordinateur | Fichier | Comment l'installer |
 |---|---|---|
-| Windows 10 ou 11 (64 bits) | `EchoesOfTomorrow-0.1.0-windows.exe` | L'ouvrir et suivre les étapes. Le jeu se désinstalle depuis les Paramètres de Windows |
-| Mac (puce Apple ou Intel) | `EchoesOfTomorrow-0.1.0-mac.dmg` | L'ouvrir, puis glisser le jeu dans Applications |
+| Windows 10 ou 11 (64 bits) | `EchoesOfTomorrow-0.2.0-windows.exe` | L'ouvrir et suivre les étapes. Le jeu se désinstalle depuis les Paramètres de Windows |
+| Mac (puce Apple ou Intel) | `EchoesOfTomorrow-0.2.0-mac.dmg` | L'ouvrir, puis glisser le jeu dans Applications |
 
 Le jeu n'est pas signé auprès de Microsoft ni d'Apple : les deux systèmes l'indiquent à la première ouverture.
 
@@ -28,7 +28,7 @@ Il faut une carte graphique compatible Vulkan sur Windows, Metal sur Mac.
 1. L'hôte clique sur **Jouer**, puis **Créer un lobby**, et envoie le code à ses amis.
 2. Les autres cliquent sur **Jouer**, puis **Rejoindre un lobby**, et collent le code.
 
-Aucun port à ouvrir, aucun serveur à louer. L'hôte choisit si les joueurs peuvent se blesser entre eux. Tout le monde doit avoir la même version du jeu.
+Le jeu passe par Internet : chacun joue de chez soi. Aucun port à ouvrir, aucun serveur à louer. L'hôte choisit si les joueurs peuvent se blesser entre eux. Tout le monde doit avoir la même version du jeu.
 
 ## Les touches
 
@@ -38,23 +38,26 @@ Aucun port à ouvrir, aucun serveur à louer. L'hôte choisit si les joueurs peu
 | Maj, Espace | Courir, sauter |
 | E | Monter, descendre, ouvrir |
 | Tab (maintenue) | Choisir une arme |
+| B (maintenue) | Choisir une émote |
 | M | Faire venir un véhicule |
 | Échap | Pause, options, carte |
 
 | Avion | |
 |---|---|
-| Z, S | Gaz, plus ou moins. Ils restent où on les laisse |
-| Q, D | Pencher le manche |
-| Espace, Maj | Tirer, pousser le manche |
+| Z, S | Plein gaz, freiner. Sans rien, il garde une vitesse de croisière |
+| Q, D | Pencher l'avion : il tourne de ce côté |
+| Espace, Maj | Lever, baisser le nez |
 | R | À l'arrêt : le remettre droit et le réparer |
 
 | Fusée | |
 |---|---|
-| Espace, Maj | Moteur, plus ou moins. Il reste où on le laisse |
-| Z Q S D | Pencher la fusée. Elle garde son angle |
+| Espace, Maj | Debout : monter, descendre. Couchée : lever, baisser le nez |
+| Z | Elle se couche et file comme un avion de chasse |
+| S | Freiner, puis se redresser |
+| Q, D | Tourner |
 | R | À l'arrêt : la redresser et la réparer |
 
-La fusée n'a pas de frein : pour s'arrêter, on la retourne et on pousse.
+Vers la Lune, vise-la à peu près et garde Z : la fusée glisse vers elle et ralentit en arrivant. L'atterrissage reste à toi.
 
 ## Fait avec
 
