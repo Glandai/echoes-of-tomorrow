@@ -44,3 +44,4 @@ $p = Start-Process "$la\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES" -Wait -Pas
 Start-Sleep 5
 if (Test-Path $jeu) { throw "la desinstallation laisse le jeu" }
 Write-Host "Tout est bon : installe, lance, desinstalle."
+& (Join-Path $PSScriptRoot "maj.ps1") $installeur # et le jeu sait se mettre a jour tout seul
