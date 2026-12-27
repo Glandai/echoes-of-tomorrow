@@ -16,8 +16,8 @@ Les fichiers sont sur la page [Releases](../../releases/latest).
 
 | Ordinateur | Fichier | Comment l'installer |
 |---|---|---|
-| Windows 10 ou 11 (64 bits) | `EchoesOfTomorrow-0.2.0-windows.exe` | L'ouvrir et suivre les étapes. Le jeu se désinstalle depuis les Paramètres de Windows |
-| Mac (puce Apple ou Intel) | `EchoesOfTomorrow-0.2.0-mac.dmg` | L'ouvrir, puis glisser le jeu dans Applications |
+| Windows 10 ou 11 (64 bits) | `EchoesOfTomorrow-0.2.1-windows.exe` | L'ouvrir et suivre les étapes. Le jeu se désinstalle depuis les Paramètres de Windows |
+| Mac (puce Apple ou Intel) | `EchoesOfTomorrow-0.2.1-mac.dmg` | L'ouvrir, puis glisser le jeu dans Applications |
 
 Le jeu n'est pas signé auprès de Microsoft ni d'Apple : les deux systèmes l'indiquent à la première ouverture.
 
