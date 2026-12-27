@@ -1,4 +1,4 @@
-Echoes of Tomorrow est fait avec les logiciels libres suivants.
+ZarbZorb est fait avec les logiciels libres suivants.
 
 ================ Godot Engine, https://godotengine.org ================
 

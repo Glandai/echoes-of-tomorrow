@@ -1,4 +1,4 @@
-# Echoes of Tomorrow
+# ZarbZorb
 
 ![La page d'accueil du jeu, avec la petite planète](images/accueil.jpg)
 
@@ -16,21 +16,26 @@ Les fichiers sont sur la page [Releases](../../releases/latest).
 
 | Ordinateur | Fichier | Comment l'installer |
 |---|---|---|
-| Windows 10 ou 11 (64 bits) | `EchoesOfTomorrow-0.2.1-windows.exe` | L'ouvrir et suivre les étapes. Le jeu se désinstalle depuis les Paramètres de Windows |
-| Mac (puce Apple ou Intel) | `EchoesOfTomorrow-0.2.1-mac.dmg` | L'ouvrir, puis glisser le jeu dans Applications |
+| Windows 10 ou 11 (64 bits) | `ZarbZorb-0.3.0-windows.exe` | L'ouvrir et suivre les étapes. Le jeu se désinstalle depuis les Paramètres de Windows |
+| Mac (puce Apple ou Intel) | `ZarbZorb-0.3.0-mac.dmg` | L'ouvrir, puis glisser le jeu dans Applications |
 
 Le jeu n'est pas signé auprès de Microsoft ni d'Apple : les deux systèmes l'indiquent à la première ouverture.
 
 Il faut une carte graphique compatible Vulkan sur Windows, Metal sur Mac.
 
+Ensuite, plus besoin de revenir ici : quand une nouvelle version existe, un bouton **Mettre à jour** apparaît sur la page d'accueil du jeu. Un clic, et il se remplace puis se rouvre tout seul. (Les versions 0.2.1 et plus anciennes n'ont pas ce bouton : il faut télécharger la 0.3.0 une fois à la main.)
+
 ## Jouer à plusieurs
 
-1. L'hôte clique sur **Jouer**, puis **Créer un lobby**, et envoie le code à ses amis.
-2. Les autres cliquent sur **Jouer**, puis **Rejoindre un lobby**, et collent le code.
+1. L'hôte clique sur **Jouer**, puis **Créer un lobby** : un code de 5 lettres et chiffres s'affiche. Il le donne à ses amis.
+2. Les autres cliquent sur **Jouer**, puis **Rejoindre un lobby**, et écrivent le code (ou le collent).
+3. En attendant les autres, **Mon perso** permet de s'habiller. L'hôte lance la partie quand il veut.
 
-Le jeu passe par Internet : chacun joue de chez soi. Aucun port à ouvrir, aucun serveur à louer. L'hôte choisit si les joueurs peuvent se blesser entre eux. Tout le monde doit avoir la même version du jeu.
+Le jeu passe par Internet : chacun joue de chez soi. Aucun port à ouvrir, aucun serveur à louer. Pour que le code reste court, l'adresse de la partie est déposée sur [ntfy.sh](https://ntfy.sh), un service public et gratuit ; rien d'autre n'y est écrit. L'hôte choisit si les joueurs peuvent se blesser entre eux. Tout le monde doit avoir la même version du jeu.
 
 ## Les touches
+
+Toutes se changent dans le jeu : **Options**, puis **Touches**.
 
 | À pied | |
 |---|---|
@@ -38,26 +43,20 @@ Le jeu passe par Internet : chacun joue de chez soi. Aucun port à ouvrir, aucun
 | Maj, Espace | Courir, sauter |
 | E | Monter, descendre, ouvrir |
 | Tab (maintenue) | Choisir une arme |
+| L | Recharger |
 | B (maintenue) | Choisir une émote |
+| R | Se laisser tomber |
 | M | Faire venir un véhicule |
 | Échap | Pause, options, carte |
 
-| Avion | |
+| Avion et fusée | |
 |---|---|
-| Z, S | Plein gaz, freiner. Sans rien, il garde une vitesse de croisière |
-| Q, D | Pencher l'avion : il tourne de ce côté |
-| Espace, Maj | Lever, baisser le nez |
-| R | À l'arrêt : le remettre droit et le réparer |
-
-| Fusée | |
-|---|---|
-| Espace, Maj | Debout : monter, descendre. Couchée : lever, baisser le nez |
-| Z | Elle se couche et file comme un avion de chasse |
-| S | Freiner, puis se redresser |
+| Espace, Maj | Accélérer, freiner |
+| Z, S | Baisser, lever le nez |
 | Q, D | Tourner |
-| R | À l'arrêt : la redresser et la réparer |
+| R | À l'arrêt : remettre droit et réparer |
 
-Vers la Lune, vise-la à peu près et garde Z : la fusée glisse vers elle et ralentit en arrivant. L'atterrissage reste à toi.
+Vers la Lune, vise-la à peu près et garde Espace : la fusée glisse vers elle et ralentit en arrivant. L'atterrissage reste à toi.
 
 ## Fait avec
 

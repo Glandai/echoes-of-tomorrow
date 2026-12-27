@@ -1,7 +1,7 @@
 # Installe le jeu sans rien demander, le lance sans ecran, lit son journal, puis le desinstalle. S'arrete a la premiere chose qui ne va pas.
 param([Parameter(Mandatory)][string]$installeur)
 $ErrorActionPreference = "Stop"
-$la = "$env:RUNNER_TEMP\Echoes of Tomorrow"; $jeu = "$la\EchoesOfTomorrow.exe"
+$la = "$env:RUNNER_TEMP\ZarbZorb"; $jeu = "$la\ZarbZorb.exe"
 $p = Start-Process $installeur "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon /DIR=`"$la`"" -Wait -PassThru
 if ($p.ExitCode) { throw "installation : $($p.ExitCode)" }
 Get-ChildItem $la | Out-Host
@@ -22,7 +22,7 @@ function Lancer([string]$nom, [string]$options, [int]$secondes) {
     $texte += $t
   }
   if ($code -ne "0x00000000") {
-    Get-WinEvent -FilterHashtable @{ LogName = "Application"; StartTime = $debut } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match "EchoesOfTomorrow" } | ForEach-Object { Write-Host $_.Message }
+    Get-WinEvent -FilterHashtable @{ LogName = "Application"; StartTime = $debut } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match "ZarbZorb" } | ForEach-Object { Write-Host $_.Message }
   }
   return @{ code = $code; texte = $texte }
 }
