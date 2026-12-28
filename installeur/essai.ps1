@@ -31,7 +31,7 @@ $essai = (Join-Path $PSScriptRoot "essai.gd") -replace '\\', '/'
 $fautes = @()
 foreach ($mode in "seul", "reseau") {
   $r = Lancer $mode "--headless -- also=$essai essai=$mode" 120
-  $voulu = @("ESSAI habitants 196", "ESSAI fini"); if ($mode -eq "reseau") { $voulu += "ESSAI code de 43 lettres" }
+  $voulu = @("ESSAI habitants 197", "ESSAI fini"); if ($mode -eq "reseau") { $voulu += "ESSAI code de 43 lettres" }
   foreach ($v in $voulu) { if (-not $r.texte.Contains($v)) { $fautes += "$mode : il manque '$v'" } }
   if ($r.texte.Contains("SCRIPT ERROR")) { $fautes += "$mode : erreur de script" }
   if ($r.code -ne "0x00000000") { $fautes += "$mode : mal arrete, $($r.code)" }
