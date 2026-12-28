@@ -16,14 +16,14 @@ Les fichiers sont sur la page [Releases](../../releases/latest).
 
 | Ordinateur | Fichier | Comment l'installer |
 |---|---|---|
-| Windows 10 ou 11 (64 bits) | `ZarbZorb-0.3.0-windows.exe` | L'ouvrir et suivre les étapes. Le jeu se désinstalle depuis les Paramètres de Windows |
-| Mac (puce Apple ou Intel) | `ZarbZorb-0.3.0-mac.dmg` | L'ouvrir, puis glisser le jeu dans Applications |
+| Windows 10 ou 11 (64 bits) | `ZarbZorb-0.4.0-windows.exe` | L'ouvrir et suivre les étapes. Le jeu se désinstalle depuis les Paramètres de Windows |
+| Mac (puce Apple ou Intel) | `ZarbZorb-0.4.0-mac.dmg` | L'ouvrir, puis glisser le jeu dans Applications |
 
 Le jeu n'est pas signé auprès de Microsoft ni d'Apple : les deux systèmes l'indiquent à la première ouverture.
 
 Il faut une carte graphique compatible Vulkan sur Windows, Metal sur Mac.
 
-Ensuite, plus besoin de revenir ici : quand une nouvelle version existe, un bouton **Mettre à jour** apparaît sur la page d'accueil du jeu. Un clic, et il se remplace puis se rouvre tout seul. (Les versions 0.2.1 et plus anciennes n'ont pas ce bouton : il faut télécharger la 0.3.0 une fois à la main.)
+Ensuite, plus besoin de revenir ici : quand une nouvelle version existe, un bouton **Mettre à jour** apparaît sur la page d'accueil du jeu. Un clic, et il se remplace puis se rouvre tout seul. (Les versions 0.2.1 et plus anciennes n'ont pas ce bouton : il faut télécharger la dernière une fois à la main.)
 
 ## Jouer à plusieurs
 
@@ -49,14 +49,21 @@ Toutes se changent dans le jeu : **Options**, puis **Touches**.
 | M | Faire venir un véhicule |
 | Échap | Pause, options, carte |
 
-| Avion et fusée | |
+| Avion | |
 |---|---|
 | Espace, Maj | Accélérer, freiner |
 | Z, S | Baisser, lever le nez |
 | Q, D | Tourner |
 | R | À l'arrêt : remettre droit et réparer |
 
-Vers la Lune, vise-la à peu près et garde Espace : la fusée glisse vers elle et ralentit en arrivant. L'atterrissage reste à toi.
+| Fusée et vaisseaux | |
+|---|---|
+| Espace, Maj | Monter, descendre |
+| Z Q S D | Aller où regarde la caméra |
+| Rien | Rester sur place |
+| R | À l'arrêt : remettre droit et réparer |
+
+Vers la Lune, prends de la hauteur, regarde-la et garde Z : la fusée y va tout droit et ralentit en arrivant. Maj pour se poser.
 
 ## Fait avec
 
